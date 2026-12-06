@@ -10,53 +10,133 @@
 #define LCD_RST  D3   // GPIO1
 
 // Pin Mapping for buttons
-#define BTN_1 D10
-#define BTN_2 D5
-#define BTN_3 D4
+#define BTN_1 D10 // Rock
+#define BTN_2 D5  // Paper
+#define BTN_3 D4  // Scissors
 
 // Software SPI constructor works reliably across all ESP32-S3 pins
 Adafruit_PCD8544 display = Adafruit_PCD8544(LCD_CLK, LCD_DIN, LCD_DC, LCD_CS, LCD_RST);
 
-static byte rock_glyph[] = {0x30, 0x48, 0x6c, 0x44, 0x78};
-static byte paper_glyph[] = {0x30, 0x28, 0x24, 0x14, 0x0c};
-static byte scissor_glyph[] = {0x28, 0x10, 0x28, 0x54, 0x6c};
+short RandomNumber;
+int lastValue1 = digitalRead(BTN_1);
+int lastValue2 = digitalRead(BTN_2);
+int lastValue3 = digitalRead(BTN_3);
 
 void setup() {
   Serial.begin(115200);
+  randomSeed(analogRead(D7)); // random seed of unused pin
 
   pinMode(BTN_1, INPUT_PULLUP);
   pinMode(BTN_2, INPUT_PULLUP);
   pinMode(BTN_3, INPUT_PULLUP);
+
+  lastValue1 = digitalRead(BTN_1);
+  lastValue2 = digitalRead(BTN_2);
+  lastValue3 = digitalRead(BTN_3);
 
   display.begin();
   display.setContrast(55);
   display.clearDisplay();
   display.setTextSize(1);
   display.setTextColor(BLACK);
-  display.drawBitmap(10, 10, rock_glyph, 8, 8, BLACK);
+  display.drawBitmap(42, 24, rock_glyph, 8, 8, BLACK);
   display.display();
 }
 
 void loop() {
+  game();
+}
+
+int pickRockPaperScissors(){
+  return random(1, 4);
+}
+
+int verdict(int you, int computer){
+  if (you == computer) return 2;               // Draw
+  if ((you - computer + 3) % 3 == 1) return 0; // You win
+  return 1;                                    // Computer wins
+}
+
+
+void game(){
+  display.clearDisplay();
+  display.setCursor(0, 0);
+  display.println("Choose Rock Paper or Scissors");
+  display.display();
+  while(
+    (digitalRead(BTN_1) == lastValue1) && 
+    (digitalRead(BTN_2) == lastValue2) && 
+    (digitalRead(BTN_3) == lastValue3)
+    )
+  {
+    // do nothing
+    lastValue1 = digitalRead(BTN_1);
+    lastValue2 = digitalRead(BTN_2);
+    lastValue3 = digitalRead(BTN_3);
+  }
+
+  int youpick = 0;
+
+  // after a button is pressed
+  display.clearDisplay();
+  display.setCursor(0, 0);
   if (digitalRead(BTN_1) == LOW) {
-    display.clearDisplay();
-    display.setCursor(0, 0);
-    display.println("You pressed button 1");
-    display.display();
-    delay(200);
+    youpick = 1;
+    display.println("You picked Rock");
   }
   else if (digitalRead(BTN_2) == LOW) {
-    display.clearDisplay();
-    display.setCursor(0, 0);
-    display.println("You pressed button 2");
-    display.display();
-    delay(200);
+    youpick = 2;
+    display.println("You picked Paper");
   }
   else if (digitalRead(BTN_3) == LOW) {
-    display.clearDisplay();
-    display.setCursor(0, 0);
-    display.println("You pressed button 3");
-    display.display();
-    delay(200);
+    youpick = 3;
+    display.println("You picked Scissors");
   }
+  display.display();
+  delay(1000);
+
+  int mychoice = pickRockPaperScissors();
+  display.clearDisplay();
+  display.setCursor(0, 0);
+  switch(mychoice){
+    case 1:
+      display.println("I picked rock");
+      break;
+    case 2:
+      display.println("I picked Paper");
+      break;
+    case 3:
+      display.println("I picked Scissors");
+      break;
+  }
+  display.display();
+  delay(1000);
+
+  switch(verdict(youpick, mychoice)){
+    case 0:
+     display.clearDisplay();
+     display.setCursor(0, 0);
+     display.println("You win!!!");
+     display.display();
+     break;
+    case 1:
+     display.clearDisplay();
+     display.setCursor(0, 0);
+     display.println("You lose...");
+     display.display();
+     break;
+    case 2:
+     display.clearDisplay();
+     display.setCursor(0, 0);
+     display.println("Draw!");
+     display.display();
+     break;
+  }
+  delay(1500);
+
+  // resetting buttons
+  lastValue1 = HIGH;
+  lastValue2 = HIGH;
+  lastValue3 = HIGH;
+
 }
