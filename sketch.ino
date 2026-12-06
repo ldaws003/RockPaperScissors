@@ -3,11 +3,11 @@
 #include <Adafruit_PCD8544.h>
 
 // Pin mapping matching diagram.json
-#define LCD_CLK  D8   // GPIO7 (SCK)
-#define LCD_DIN  D0   // GPIO9 (MOSI)
-#define LCD_DC   D1   // GPIO3
-#define LCD_CS   D2   // GPIO2 (CE)
-#define LCD_RST  D3   // GPIO1
+#define LCD_CLK  D8   
+#define LCD_DIN  D0   
+#define LCD_DC   D1   
+#define LCD_CS   D2   
+#define LCD_RST  D3   
 
 // Pin Mapping for buttons
 #define BTN_1 D10 // Rock
