@@ -9,7 +9,7 @@
       "type": "wokwi-pushbutton",
       "id": "btn1",
       "top": 67.1,
-      "left": -121.3,
+      "left": -130.9,
       "rotate": 90,
       "attrs": { "color": "yellow" }
     },
@@ -17,7 +17,7 @@
       "type": "wokwi-pushbutton",
       "id": "btn2",
       "top": 67.1,
-      "left": -207.7,
+      "left": -255.7,
       "rotate": 90,
       "attrs": { "color": "blue" }
     },
@@ -25,9 +25,30 @@
       "type": "wokwi-pushbutton",
       "id": "btn3",
       "top": 67.1,
-      "left": -284.5,
+      "left": -361.3,
       "rotate": 90,
       "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text1",
+      "top": 76.8,
+      "left": -384,
+      "attrs": { "text": "Rock" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text2",
+      "top": 76.8,
+      "left": -288,
+      "attrs": { "text": "Paper" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text3",
+      "top": 76.8,
+      "left": -182.4,
+      "attrs": { "text": "Scissors" }
     }
   ],
   "connections": [
