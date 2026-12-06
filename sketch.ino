@@ -36,10 +36,6 @@ void setup() {
 
   display.begin();
   display.setContrast(55);
-  display.clearDisplay();
-  display.setTextSize(1);
-  display.setTextColor(BLACK);
-  display.drawBitmap(42, 24, rock_glyph, 8, 8, BLACK);
   display.display();
 }
 
